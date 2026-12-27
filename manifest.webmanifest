@@ -12,25 +12,25 @@
   "theme_color": "#0A0503",
   "icons": [
     {
-      "src": "icon-jc3.svg",
+      "src": "icon-brasa.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icon-192-jc3.png",
+      "src": "icon-192-brasa.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512-jc3.png",
+      "src": "icon-512-brasa.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512-jc3.png",
+      "src": "icon-maskable-512-brasa.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

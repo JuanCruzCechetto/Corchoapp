@@ -83,7 +83,7 @@ const canNotify=()=>"Notification" in window;
 function notify(title,body,tag){
  toast(title+(body?". "+body:""));beep();
  if(!D.cfg.notif||!canNotify()||Notification.permission!=="granted")return;
- const opts={body:body||"",icon:"icon-192-jc3.png",badge:"icon-badge-jc3.png",tag:tag||uid()};
+ const opts={body:body||"",icon:"icon-192-brasa.png",badge:"icon-badge-jc3.png",tag:tag||uid()};
  const plain=()=>{try{new Notification(title,opts)}catch(e){}};
  try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,opts)).catch(plain);else plain()}catch(e){plain()}
 }
@@ -1075,8 +1075,11 @@ window.CorchoPagosRender=()=>{try{renderPagos()}catch(e){}};
 
 /* ================= FINANZAS: anillo por categoría ================= */
 let donTipo="gasto",donSel=null;
-const DON_COLORS=["#D65A8C","#4A7BD0","#5BC24A","#E0473A","#7FB257","#2F56A6","#8A2BC2","#D9822B","#3B8FF6","#E83E9C","#26B5A8","#F2C14E","#9B6BDB","#C0392B"];
-function catColor(list,id){const i=(list||[]).findIndex(c=>c.id===id);if(i>=0&&list[i].color)return list[i].color;if(i<0){let h=0;String(id).split("").forEach(ch=>h=(h*31+ch.charCodeAt(0))>>>0);return DON_COLORS[h%DON_COLORS.length]}return DON_COLORS[i%DON_COLORS.length]}
+/* Gama cálida; los colores guardados de la paleta anterior se traducen al mostrarlos. */
+const DON_COLORS=["#FF8B3E","#F2602B","#BF4A16","#FFC04D","#E07F66","#94522F","#FFB08F","#C98F2E","#B0404F","#D8B48C","#FFDDB8","#A8795B","#B7A544","#E0606A"];
+const DON_OLD=["#D65A8C","#4A7BD0","#5BC24A","#E0473A","#7FB257","#2F56A6","#8A2BC2","#D9822B","#3B8FF6","#E83E9C","#26B5A8","#F2C14E","#9B6BDB","#C0392B"];
+const donColor=c=>{const i=DON_OLD.indexOf(c);return i<0?c:DON_COLORS[i]};
+function catColor(list,id){const i=(list||[]).findIndex(c=>c.id===id);if(i>=0&&list[i].color)return donColor(list[i].color);if(i<0){let h=0;String(id).split("").forEach(ch=>h=(h*31+ch.charCodeAt(0))>>>0);return DON_COLORS[h%DON_COLORS.length]}return DON_COLORS[i%DON_COLORS.length]}
 function shortMoney(v){const a=Math.abs(v),sg=v<0?"−":"";if(a>=1e6)return sg+(a/1e6).toFixed(2).replace(".",",")+" M$";if(a>=1e4)return sg+Math.round(a/1e3)+" k$";return sg+Math.round(a).toLocaleString("es-AR")+" $"}
 function donutParts(d,tipo){
  const isAh=it=>{const c=d.cfg.categorias.find(c=>c.id===it.cat);return c&&c.ahorro};
@@ -1143,7 +1146,7 @@ function catSheet(id,fromMgr){
  forms:{sfCat(fd){const nombre=String(fd.get("nombre")||"").trim();if(!nombre){toast("Poné un nombre.");return}const nc=cfgCopy();const lim=Math.max(0,+fd.get("limite")||0);
   const dup=nc.categorias.find(x=>norm(x.nombre)===norm(nombre)&&x.id!==id);if(dup){toast("Ya existe una categoría con ese nombre.");return}
   const o={nombre,limite:lim,ahorro:!!fd.get("ahorro")};if(id!=="otros")o.claves=String(fd.get("claves")||"").trim();
-  if(id){Object.assign(nc.categorias.find(x=>x.id===id),o)}else{const nid="c"+uid();const used=nc.categorias.map(x=>x.color);o.color=DON_COLORS.find(x=>!used.includes(x))||DON_COLORS[nc.categorias.length%DON_COLORS.length];const k=nc.categorias.findIndex(x=>x.id==="otros");nc.categorias.splice(k<0?nc.categorias.length:k,0,Object.assign({id:nid,claves:""},o))}
+  if(id){Object.assign(nc.categorias.find(x=>x.id===id),o)}else{const nid="c"+uid();const used=nc.categorias.map(x=>donColor(x.color));o.color=DON_COLORS.find(x=>!used.includes(x))||DON_COLORS[nc.categorias.length%DON_COLORS.length];const k=nc.categorias.findIndex(x=>x.id==="otros");nc.categorias.splice(k<0?nc.categorias.length:k,0,Object.assign({id:nid,claves:""},o))}
   f.saveCfg(nc);toast(id?"Categoría guardada":"Categoría creada");if(fromMgr)catsSheet();else closeSheet();renderFinDash()}}});
 }
 
