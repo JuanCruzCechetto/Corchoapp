@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Corcho App</title>
 <meta name="description" content="Tareas, hábitos, enfoque, entrenos, estudio, finanzas y recordatorios en una sola app.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0A0503">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -16,29 +16,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-html{background:#000}
-#splash{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;transition:opacity .45s ease,visibility 0s linear .45s}
+html{background:#0A0503}
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(70% 45% at 50% 46%,rgba(214,88,26,.30),transparent 70%),#0A0503;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;transition:opacity .45s ease,visibility 0s linear .45s}
 #splash.out{opacity:0;visibility:hidden}
 #splash .sp-logo{width:132px;height:auto;display:block}
 #splash .sp-spin{width:28px;height:28px;display:block;animation:corchoSpin .9s linear infinite}
-#splash .sp-spin circle{fill:none;stroke:#E2B84A;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:80 200}
-#splash .sp-spin .tr{stroke:#E2B84A;opacity:.15;stroke-dasharray:none}
+#splash .sp-spin circle{fill:none;stroke:#FF8B3E;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:80 200}
+#splash .sp-spin .tr{stroke:#FF8B3E;opacity:.15;stroke-dasharray:none}
 @keyframes corchoSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#splash .sp-spin{animation-duration:2.4s}}
 </style>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
 <style>
 /*APP_CSS*/
 </style>
 </head>
 <body>
-<div id="splash" role="status" aria-label="Cargando Corcho"><svg class="sp-logo" viewBox="84 104 344 288" aria-hidden="true"><path d="M196 150V310A46 46 0 0 1 104 310" fill="none" stroke="#F4F4F5" stroke-width="40" stroke-linecap="round"/><path d="M353.6 337.0A70 70 0 1 1 353.6 247.0" fill="none" stroke="#F4F4F5" stroke-width="40" stroke-linecap="round"/><path d="M352 124H398L374 154Q404 152 406 178Q406 206 378 206Q360 206 352 196" fill="none" stroke="#E2B84A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="sp-spin" viewBox="0 0 50 50" aria-hidden="true"><circle class="tr" cx="25" cy="25" r="20"/><circle cx="25" cy="25" r="20"/></svg></div>
-<header class="topbar"><button class="menubtn" data-act="menu" aria-label="Abrir menú" aria-controls="sideMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg><span class="badge" data-badge="menu" hidden></span></button><div class="brand"><svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0C0C0E" stroke="#26262B" stroke-width="10"/><path d="M196 150V310A46 46 0 0 1 104 310" fill="none" stroke="#F4F4F5" stroke-width="40" stroke-linecap="round"/><path d="M353.6 337.0A70 70 0 1 1 353.6 247.0" fill="none" stroke="#F4F4F5" stroke-width="40" stroke-linecap="round"/><path d="M352 124H398L374 154Q404 152 406 178Q406 206 378 206Q360 206 352 196" fill="none" stroke="#E2B84A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Corcho</b></div><span class="grow"></span><button class="sync-ic" data-go="ajustes" aria-label="Sincronización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.6-1.4A4.5 4.5 0 0 0 7 18.5z"/></svg></button></header>
+<div id="splash" role="status" aria-label="Cargando Corcho"><svg class="sp-logo" viewBox="84 104 344 288" aria-hidden="true"><path d="M196 150V310A46 46 0 0 1 104 310" fill="none" stroke="#FFF7F1" stroke-width="40" stroke-linecap="round"/><path d="M353.6 337.0A70 70 0 1 1 353.6 247.0" fill="none" stroke="#FFF7F1" stroke-width="40" stroke-linecap="round"/><path d="M352 124H398L374 154Q404 152 406 178Q406 206 378 206Q360 206 352 196" fill="none" stroke="#FF8B3E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="sp-spin" viewBox="0 0 50 50" aria-hidden="true"><circle class="tr" cx="25" cy="25" r="20"/><circle cx="25" cy="25" r="20"/></svg></div>
+<header class="topbar"><button class="menubtn" data-act="menu" aria-label="Abrir menú" aria-controls="sideMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg><span class="badge" data-badge="menu" hidden></span></button><div class="brand"><svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#24140C" stroke="#4A2D1D" stroke-width="10"/><path d="M196 150V310A46 46 0 0 1 104 310" fill="none" stroke="#FFF7F1" stroke-width="40" stroke-linecap="round"/><path d="M353.6 337.0A70 70 0 1 1 353.6 247.0" fill="none" stroke="#FFF7F1" stroke-width="40" stroke-linecap="round"/><path d="M352 124H398L374 154Q404 152 406 178Q406 206 378 206Q360 206 352 196" fill="none" stroke="#FF8B3E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Corcho</b></div><span class="grow"></span><button class="sync-ic" data-go="ajustes" aria-label="Sincronización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.6-1.4A4.5 4.5 0 0 0 7 18.5z"/></svg></button></header>
 <div class="scrim" data-act="menuClose"></div>
 <div class="app">
   <aside class="side" id="sideMenu" aria-label="Secciones">
-    <div class="brand"><svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0C0C0E" stroke="#26262B" stroke-width="10"/><path d="M196 150V310A46 46 0 0 1 104 310" fill="none" stroke="#F4F4F5" stroke-width="40" stroke-linecap="round"/><path d="M353.6 337.0A70 70 0 1 1 353.6 247.0" fill="none" stroke="#F4F4F5" stroke-width="40" stroke-linecap="round"/><path d="M352 124H398L374 154Q404 152 406 178Q406 206 378 206Q360 206 352 196" fill="none" stroke="#E2B84A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Corcho</b><button class="x side-close" data-act="menuClose" aria-label="Cerrar menú">×</button></div>
+    <div class="brand"><svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#24140C" stroke="#4A2D1D" stroke-width="10"/><path d="M196 150V310A46 46 0 0 1 104 310" fill="none" stroke="#FFF7F1" stroke-width="40" stroke-linecap="round"/><path d="M353.6 337.0A70 70 0 1 1 353.6 247.0" fill="none" stroke="#FFF7F1" stroke-width="40" stroke-linecap="round"/><path d="M352 124H398L374 154Q404 152 406 178Q406 206 378 206Q360 206 352 196" fill="none" stroke="#FF8B3E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Corcho</b><button class="x side-close" data-act="menuClose" aria-label="Cerrar menú">×</button></div>
     <nav id="sideNav"></nav>
     <span class="grow"></span><button class="sync-ic" data-go="ajustes" aria-label="Sincronización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.6-1.4A4.5 4.5 0 0 0 7 18.5z"/></svg></button>
   </aside>

@@ -513,7 +513,7 @@ function renderMas(){
  const items=[["enfoque","Enfoque",fmtMin(focusMin(t))+" hoy"],["entreno","Entrenos",D.gym.logs.filter(l=>l.fecha>=weekStart(t)).length+" esta semana"],["estudio","Estudio",nextExams().length?nextExams().length+" exámenes próximos":fmtMin(studyMin(weekStart(t),t))+" esta semana"],["recordatorios","Recordatorios",D.rec.filter(r=>!r.hecho).length+" activos"],["ajustes","Ajustes","Tema, metas y copia de seguridad"]];
  $("#v-mas").innerHTML=vhead("Más")+'<div class="tiles">'+items.map(([k,l,s])=>'<button class="tile" data-go="'+k+'" style="--mc:var(--m-'+k+')">'+ico(k)+"<b>"+l+"</b><span>"+esc(s)+"</span></button>").join("")+"</div>";
 }
-function applyTheme(){document.documentElement.removeAttribute("data-theme");const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#000000")}
+function applyTheme(){document.documentElement.removeAttribute("data-theme");const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0A0503")}
 function renderAjustes(){
  const c=D.cfg;
  const SY=window.CorchoSync;let h=vhead("Ajustes",SY&&SY.user?"Tus datos se sincronizan con tu cuenta de Google":"Corcho App guarda todo en este dispositivo");
@@ -569,7 +569,7 @@ let rzT;window.addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout((
 /* ================= HOY (panel) ================= */
 const FRASES=["Un día más para avanzar, aunque sea un paso.","Lo que hacés hoy suma para lo que querés mañana.","Constancia antes que intensidad.","Hacé primero lo importante.","Pequeños hábitos, grandes cambios.","Terminá el día un poco mejor de como lo empezaste.","Enfocate en lo que depende de vos.","Lo simple, bien hecho, alcanza.","Ordená el día y el día te ordena a vos."];
 function dcard(cls,icon,title,sub,right,body,foot){return '<article class="card dcard '+(cls||"")+'"><header class="dc-head"><div class="dc-t"><h2>'+(icon?ico(icon):"")+title+"</h2>"+(sub?'<span class="small muted">'+sub+"</span>":"")+"</div>"+(right||"")+"</header>"+body+(foot?'<footer class="dc-foot">'+foot+"</footer>":"")+"</article>"}
-const HY_MARK='<svg viewBox="84 104 344 288" aria-hidden="true"><path d="M196 150V310A46 46 0 0 1 104 310" fill="none" stroke="#F4F4F5" stroke-width="40" stroke-linecap="round"/><path d="M353.6 337.0A70 70 0 1 1 353.6 247.0" fill="none" stroke="#F4F4F5" stroke-width="40" stroke-linecap="round"/><path d="M352 124H398L374 154Q404 152 406 178Q406 206 378 206Q360 206 352 196" fill="none" stroke="#E2B84A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HY_MARK='<svg viewBox="84 104 344 288" aria-hidden="true"><path d="M196 150V310A46 46 0 0 1 104 310" fill="none" stroke="#FFF7F1" stroke-width="40" stroke-linecap="round"/><path d="M353.6 337.0A70 70 0 1 1 353.6 247.0" fill="none" stroke="#FFF7F1" stroke-width="40" stroke-linecap="round"/><path d="M352 124H398L374 154Q404 152 406 178Q406 206 378 206Q360 206 352 196" fill="none" stroke="#FF8B3E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const FLAME='<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 3c.5 3.2 4.5 5.2 4.5 9.6A4.6 4.6 0 0 1 12 17.3a4.6 4.6 0 0 1-4.5-4.7c0-2.2 1.3-3.6 2.3-4.6.2 1.6.9 2.6 1.9 3.1C11.4 8.5 11.3 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
 function hyName(){if(D.cfg.nombre)return D.cfg.nombre;const S=window.CorchoSync;const n=S&&S.user&&S.user.displayName;return n?String(n).split(" ")[0]:""}
 /* Un solo consejo, el más importante del momento. */
@@ -593,7 +593,7 @@ function hyTip(c){
  return {go:"tareas",txt:FRASES[c.doy%FRASES.length]};
 }
 const hyGo=g=>g==="pagos"?'data-act="goPagos"':'data-go="'+g+'"';
-function hyKpi(go,label,big,sub,side,p,cls){return '<button class="hy-k'+(cls?" "+cls:"")+'" '+hyGo(go)+' style="--p:'+(p==null?0:Math.max(0,Math.min(1,p))*100).toFixed(1)+'%"><span class="hy-k-l">'+label+'</span><b class="num">'+big+'</b><span class="hy-k-s">'+sub+"</span>"+(side?'<span class="hy-k-x">'+side+"</span>":"")+"</button>"}
+function hyKpi(go,label,big,sub,side,p,cls){return '<button class="hy-k'+(cls?" "+cls:"")+'" '+hyGo(go)+' style="--p:'+(p==null?0:Math.max(0,Math.min(1,p))*100).toFixed(1)+'%"><span class="hy-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16L16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hy-k-l">'+label+'</span><b class="num">'+big+'</b><span class="hy-k-s">'+sub+"</span>"+(side?'<span class="hy-k-x">'+side+"</span>":"")+"</button>"}
 function renderHoy(){
  const t=today(),d=parseISO(t),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),tm=addDays(t,1),now=new Date(),hm=pad2(now.getHours())+":"+pad2(now.getMinutes());
  const pend=D.tareas.filter(x=>!x.done&&x.due&&x.due<=t).sort(taskSort);
@@ -789,7 +789,7 @@ async function gcApi(path,opt){
  return j}
 async function gcLoadCals(){
  const j=await gcApi("users/me/calendarList?maxResults=250");const old={};(gc.cals||[]).forEach(c=>old[c.id]=c.on);
- gc.cals=(j.items||[]).filter(c=>!c.deleted).map(c=>({id:c.id,name:c.summaryOverride||c.summary||c.id,color:c.backgroundColor||"#8E8E96",primary:!!c.primary,w:c.accessRole==="owner"||c.accessRole==="writer",on:c.id in old?old[c.id]:(!!c.primary||c.selected===true)}))
+ gc.cals=(j.items||[]).filter(c=>!c.deleted).map(c=>({id:c.id,name:c.summaryOverride||c.summary||c.id,color:c.backgroundColor||"#B89F91",primary:!!c.primary,w:c.accessRole==="owner"||c.accessRole==="writer",on:c.id in old?old[c.id]:(!!c.primary||c.selected===true)}))
   .sort((a,b)=>(b.primary-a.primary)||a.name.localeCompare(b.name));
  if(!gc.wcal||!gc.cals.some(c=>c.id===gc.wcal&&c.w)){const p=gc.cals.find(c=>c.primary);gc.wcal=p?p.id:"primary"}
  gcSave()}
@@ -1008,7 +1008,7 @@ function tarjetaSheet(id){
 
 /* ================= FINANZAS (panel superior) ================= */
 let fdPrev={k:null,items:null,loading:false};
-const GREYS=["#FFFFFF","#B9B9C1","#86868F","#5E5E66","#45454C","#323238"];
+const GREYS=["#FFA05C","#E56A26","#B9581F","#8C4A24","#6B3B20","#4B2A18"];
 function periodSvg(cur,prev,n,W,H){
  const pl=44,pr=10,pt=14,pb=26;const all=cur.concat(prev||[]).concat([0]);let mn=Math.min(...all),mx=Math.max(...all);if(mx===mn){mx+=1;mn-=1}const pad=(mx-mn)*.1;mx+=pad;mn-=pad;
  const X=i=>pl+(W-pl-pr)*(n<=1?.5:i/(n-1)),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn)),y0=Y(0);const P=a=>"M"+a.map((v,i)=>X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("L");
@@ -1021,7 +1021,7 @@ function periodSvg(cur,prev,n,W,H){
  [1,5,10,15,20,25,n].filter((v,i,a)=>v<=n&&a.indexOf(v)===i).forEach(d=>{s+='<text class="mc-ax" x="'+X(d-1).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+d+"</text>"});
  return s+"</svg>";
 }
-function donutSvg(parts,total,size){const r=size/2-12,c=2*Math.PI*r,cx=size/2;let off=0,s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+" "+size+'" aria-hidden="true"><circle cx="'+cx+'" cy="'+cx+'" r="'+r+'" fill="none" stroke="#18181B" stroke-width="20"/>';parts.forEach((p,i)=>{const len=total?c*p.v/total:0;if(len<=0)return;s+='<circle cx="'+cx+'" cy="'+cx+'" r="'+r+'" fill="none" stroke="'+GREYS[i%GREYS.length]+'" stroke-width="20" stroke-dasharray="'+Math.max(0,len-1.5).toFixed(2)+" "+(c-Math.max(0,len-1.5)).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 '+cx+" "+cx+')"/>';off+=len});return s+"</svg>"}
+function donutSvg(parts,total,size){const r=size/2-12,c=2*Math.PI*r,cx=size/2;let off=0,s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+" "+size+'" aria-hidden="true"><circle cx="'+cx+'" cy="'+cx+'" r="'+r+'" fill="none" stroke="#331E13" stroke-width="20"/>';parts.forEach((p,i)=>{const len=total?c*p.v/total:0;if(len<=0)return;s+='<circle cx="'+cx+'" cy="'+cx+'" r="'+r+'" fill="none" stroke="'+GREYS[i%GREYS.length]+'" stroke-width="20" stroke-dasharray="'+Math.max(0,len-1.5).toFixed(2)+" "+(c-Math.max(0,len-1.5)).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 '+cx+" "+cx+')"/>';off+=len});return s+"</svg>"}
 function renderFinDash(){
  const el=$("#finDash");const f=FIN();if(!el||!f)return;let d;try{d=f.data()}catch(e){return}
  const k=d.key,t=today(),isCur=k===t.slice(0,7),n=monthDays(k),last=isCur?parseISO(t).getDate():n;
@@ -1088,12 +1088,12 @@ function ringSvg(parts,total,S,sel){
  const cx=S/2,cy=S/2,r1=S/2-4,r0=r1*.66,gap=Math.max(3,S*.012);
  const P=(r,a)=>(cx+r*Math.sin(a)).toFixed(2)+" "+(cy-r*Math.cos(a)).toFixed(2);
  let s='<svg class="ring-don" width="'+S+'" height="'+S+'" viewBox="0 0 '+S+" "+S+'" role="img" aria-label="Distribución por categoría">';
- if(!parts.length||!total)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+((r0+r1)/2).toFixed(1)+'" fill="none" stroke="#1C1C20" stroke-width="'+(r1-r0).toFixed(1)+'"/>';
+ if(!parts.length||!total)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+((r0+r1)/2).toFixed(1)+'" fill="none" stroke="#331E13" stroke-width="'+(r1-r0).toFixed(1)+'"/>';
  else if(parts.length===1)s+='<path class="seg on" d="M'+P(r1,0)+"A"+r1+" "+r1+" 0 1 1 "+P(r1,Math.PI)+"A"+r1+" "+r1+" 0 1 1 "+P(r1,2*Math.PI-1e-4)+"L"+P(r0,2*Math.PI-1e-4)+"A"+r0+" "+r0+" 0 1 0 "+P(r0,Math.PI)+"A"+r0+" "+r0+" 0 1 0 "+P(r0,0)+'Z" fill="'+parts[0].color+'" data-act="donSel" data-i="0"/>';
  else{let a=0;parts.forEach((p,i)=>{const sw=2*Math.PI*p.v/total;const a0=a,a1=a+sw;a=a1;const go=Math.min(gap/2/r1,sw*.3),gi=Math.min(gap/2/r0,sw*.3);const o0=a0+go,o1=a1-go,i0=a0+gi,i1=a1-gi;const lg=(o1-o0)>Math.PI?1:0;
   const dim=sel!=null&&sel!==i;const grow=sel===i?4:0;const R1=r1+grow-4*(sel!=null&&sel!==i?0:0);
   s+='<path class="seg'+(dim?" dim":"")+(sel===i?" on":"")+'" d="M'+P(R1,o0)+"A"+R1+" "+R1+" 0 "+lg+" 1 "+P(R1,o1)+"L"+P(r0,i1)+"A"+r0+" "+r0+" 0 "+lg+" 0 "+P(r0,i0)+'Z" fill="'+p.color+'" data-act="donSel" data-i="'+i+'"><title>'+esc(p.label)+": "+esc(money(p.v))+"</title></path>"})}
- s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r0-S*.045).toFixed(1)+'" fill="none" stroke="#4A4A50" stroke-width="'+Math.max(2.5,S*.012).toFixed(1)+'" stroke-dasharray="'+(S*.03).toFixed(1)+" "+(S*.022).toFixed(1)+'"/>';
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r0-S*.045).toFixed(1)+'" fill="none" stroke="#5A3A28" stroke-width="'+Math.max(2.5,S*.012).toFixed(1)+'" stroke-dasharray="'+(S*.03).toFixed(1)+" "+(S*.022).toFixed(1)+'"/>';
  return s+"</svg>";
 }
 function donutCard(d){
@@ -1209,7 +1209,7 @@ function catDetail(id,tipo){
   const byDay=Array(n).fill(0);its.forEach(it=>{const k=+it.fecha.slice(8,10);if(k>=1&&k<=n)byDay[k-1]+=+it.monto||0});const mx=Math.max(1,...byDay);
   const W=320,H=74,bw=W/n;let svg='<svg class="cd-bars" viewBox="0 0 '+W+" "+H+'" preserveAspectRatio="none" role="img" aria-label="'+(tipo==="ingreso"?"Ingresos":"Gastos")+' por día del mes">';
   byDay.forEach((v,i)=>{const h=v?Math.max(3,(H-14)*v/mx):0;svg+='<rect x="'+(i*bw+bw*.18).toFixed(2)+'" y="'+(H-12-h).toFixed(2)+'" width="'+(bw*.64).toFixed(2)+'" height="'+h.toFixed(2)+'" rx="1.2" fill="'+col+'"'+(cur&&i+1>parseISO(t).getDate()?' opacity=".3"':"")+"/>"});
-  svg+='<line x1="0" x2="'+W+'" y1="'+(H-12)+'" y2="'+(H-12)+'" stroke="#26262B" stroke-width="1"/>';
+  svg+='<line x1="0" x2="'+W+'" y1="'+(H-12)+'" y2="'+(H-12)+'" stroke="#3B2519" stroke-width="1"/>';
   [1,10,20,n].forEach(dd2=>{svg+='<text x="'+((dd2-.5)*bw).toFixed(1)+'" y="'+(H-2)+'" text-anchor="middle" class="cd-ax">'+dd2+"</text>"});svg+="</svg>";
   let h='<p class="small muted" style="margin:-4px 0 12px">'+cap(MESES[mm-1])+" "+yy+" · "+(tipo==="ingreso"?"ingresos":"gastos")+"</p>";
   h+='<div class="cd-top"><div><span class="eyebrow">Total</span><b class="num">'+money(tot)+'</b></div><div><span class="eyebrow">Movimientos</span><b class="num">'+its.length+'</b></div><div><span class="eyebrow">Promedio</span><b class="num">'+(its.length?money(tot/its.length):"—")+"</b></div></div>";
